@@ -1,20 +1,24 @@
 # clonx
 
-Mirrors a website to a local folder. Extracted from the VOID cloner.
+Mirrors a website to a local folder and serves the copy.
 
 ```sh
-go run ./cmd/clonx [flags] <url>
-go run ./cmd/clonx -pages 10 -out clones example.com
+go run ./cmd/clonx -serve 127.0.0.1:8080 https://example.com
 ```
 
-Output goes to `<out>/<name>/mirror/`, with `meta.json` and `design-system.json`.
-Chrome is used for JavaScript-heavy sites and design extraction; it is
-downloaded on first use if not installed.
+The default engine suits static and server-rendered sites (Astro, Next.js
+static export, plain HTML). It keeps the original URL paths, follows CSS
+`url()` and `@import`, picks up file names referenced in JavaScript, and copies
+CDN images and fonts into `_ext/`. Output goes to `<out>/<hostname>/`.
+
+`-render` uses headless Chrome for client-rendered apps. Its output goes to
+`<out>/<name>/mirror/`, copies same-domain assets only and skips files
+referenced from inside CSS.
 
 ## Limits
 
-- Only assets on the same domain are copied.
-- Files referenced from inside CSS are not downloaded.
+- Anything that needs the original server (forms, APIs, logins) will not work.
+- URLs that JavaScript builds at runtime are missed.
 - `robots.txt` is not checked.
 
 Only mirror sites you own or have permission to copy.
