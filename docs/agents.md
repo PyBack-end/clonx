@@ -34,6 +34,7 @@ The agent should obtain explicit user authorization before invoking ClonX and ex
 
 ## Safety
 
+- The MCP server refuses loopback, private and link-local addresses, and ignores HTTP proxy settings for static mirrors. With `render`, only the starting host is checked, because Chrome makes its own connections.
 - Only mirror sites the user owns or is authorized to copy.
 - Do not bypass authentication, paywalls, rate limits, or access controls.
 - Keep output directories controlled by the local operator.

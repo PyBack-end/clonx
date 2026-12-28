@@ -7,6 +7,7 @@ import (
 	"context"
 	"crypto/sha1"
 	"encoding/hex"
+	"errors"
 	"fmt"
 	"io"
 	"mime"
@@ -31,6 +32,9 @@ type Options struct {
 	MaxPages int
 	MaxFiles int
 	Workers  int
+	// PublicOnly refuses connections to loopback, private and link-local
+	// addresses. Set it when the URL comes from an untrusted caller.
+	PublicOnly bool
 }
 
 // Result summarises a finished mirror.
@@ -86,6 +90,13 @@ func Mirror(ctx context.Context, start, out string, opts Options) (*Result, erro
 		client: &http.Client{Timeout: 60 * time.Second},
 		sem:    make(chan struct{}, opts.Workers),
 		seen:   map[string]bool{},
+	}
+
+	if opts.PublicOnly {
+		t := http.DefaultTransport.(*http.Transport).Clone()
+		t.Proxy = nil // a proxy would hide the destination from the check
+		t.DialContext = publicDial()
+		m.client.Transport = t
 	}
 
 	// Fetch the start page first: a redirect (for example to www) changes the origin.
@@ -230,7 +241,24 @@ func (m *mirrorer) enqueue(ctx context.Context, j job) {
 	}()
 }
 
-func (m *mirrorer) fetch(ctx context.Context, u *url.URL) ([]byte, string, *url.URL, error) {
+func (m *mirrorer) fetch(ctx context.Context, u *url.URL) (body []byte, ctype string, final *url.URL, err error) {
+	for attempt := 0; ; attempt++ {
+		body, ctype, final, err = m.fetchOnce(ctx, u)
+		if attempt == 2 || !errors.Is(err, errRetry) {
+			return
+		}
+		select {
+		case <-ctx.Done():
+			return nil, "", nil, ctx.Err()
+		case <-time.After(time.Duration(attempt+1) * time.Second):
+		}
+	}
+}
+
+// errRetry marks responses that are worth requesting again.
+var errRetry = errors.New("temporary server error")
+
+func (m *mirrorer) fetchOnce(ctx context.Context, u *url.URL) ([]byte, string, *url.URL, error) {
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, u.String(), nil)
 	if err != nil {
 		return nil, "", nil, err
@@ -241,6 +269,9 @@ func (m *mirrorer) fetch(ctx context.Context, u *url.URL) ([]byte, string, *url.
 		return nil, "", nil, err
 	}
 	defer resp.Body.Close()
+	if resp.StatusCode == http.StatusTooManyRequests || resp.StatusCode >= 500 {
+		return nil, "", nil, fmt.Errorf("status %d: %w", resp.StatusCode, errRetry)
+	}
 	if resp.StatusCode != http.StatusOK {
 		return nil, "", nil, fmt.Errorf("status %d", resp.StatusCode)
 	}
