@@ -21,6 +21,6 @@ archives:
     format_overrides:
       - goos: windows
         formats: [zip]
-    files: [README.md, docs/agents.md]
+    files: [LICENSE, README.md, docs/agents.md]
 checksum:
   name_template: checksums.txt
