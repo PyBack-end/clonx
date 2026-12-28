@@ -26,16 +26,9 @@ sudo install -m 755 clonx /usr/local/bin/clonx
 ## CLI
 
 ```sh
-# Mirror a static/server-rendered site
 clonx mirror https://example.com
-
-# Render a JavaScript-heavy site (requires Chrome/Chromium)
 clonx mirror https://example.com --render
-
-# Mirror and serve immediately
 clonx mirror https://example.com --serve 127.0.0.1:8080
-
-# Serve an existing mirror, inspect it, and check dependencies
 clonx serve --addr 127.0.0.1:8080 clones/example.com
 clonx inspect clones/example.com
 clonx doctor
@@ -59,11 +52,6 @@ A mirror is not a backup of the original hosting environment. Server-side APIs, 
 
 Only mirror websites you own or have explicit permission to copy. Respect applicable laws, contractual restrictions, privacy obligations, and third-party content licenses. ClonX does not bypass authentication or access controls.
 
-## Development
+## License
 
-```sh
-go test ./...
-go vet ./...
-```
-
-A license must be selected and added before redistribution as open-source software is authorized.
+ClonX is distributed under the [MIT License](LICENSE).
