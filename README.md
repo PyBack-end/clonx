@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/logo/clonx-globe-dark.gif">
+    <img src="docs/logo/clonx-globe.gif" alt="ClonX: a spinning dotted globe" width="420">
+  </picture>
+</p>
+
 # ClonX
 
 ClonX mirrors websites you own or have explicit permission to copy. It saves a local copy that can be inspected and served from your machine.
