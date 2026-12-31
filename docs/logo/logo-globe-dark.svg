@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 584 180" role="img" aria-label="clonx">
+<filter id="s-dark" filterUnits="userSpaceOnUse" x="-12" y="-12" width="584" height="180"><feDropShadow dx="8" dy="10" stdDeviation="6" flood-color="#3b82f6" flood-opacity="0.55"/></filter>
+<g filter="url(#s-dark)">
+<g transform="translate(0 0)" fill="none">
+  <circle cx="70" cy="70" r="62" fill="#2563eb"/>
+  <g stroke="#fff" stroke-width="6" stroke-linecap="round">
+    <circle cx="70" cy="70" r="46"/>
+    <ellipse cx="70" cy="70" rx="20" ry="46"/>
+    <path d="M24 70h92M32 46h76M32 94h76"/>
+  </g>
+</g><g transform="translate(172 -14)" fill="none" stroke-width="17" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="#f8fafc" d="M67 77.4a32 32 0 1 0 0 45.2M100 40v92M188 100a32 32 0 1 1-64 0a32 32 0 0 1 64 0M222 132V68M222 96a28 28 0 0 1 56 0v36"/>
+  <path stroke="#2563eb" d="M312 72l52 58M364 72l-52 58"/>
+</g>
+</g>
+</svg>
