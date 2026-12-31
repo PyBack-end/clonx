@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 180 180" role="img" aria-label="clonx">
+<filter id="s-icon" filterUnits="userSpaceOnUse" x="-12" y="-12" width="180" height="180"><feDropShadow dx="8" dy="10" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.35"/></filter>
+<g filter="url(#s-icon)">
+<g transform="translate(0 0)" fill="none">
+  <circle cx="70" cy="70" r="62" fill="#2563eb"/>
+  <g stroke="#fff" stroke-width="6" stroke-linecap="round">
+    <circle cx="70" cy="70" r="46"/>
+    <ellipse cx="70" cy="70" rx="20" ry="46"/>
+    <path d="M24 70h92M32 46h76M32 94h76"/>
+  </g>
+</g>
+</g>
+</svg>
